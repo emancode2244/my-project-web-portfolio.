@@ -1,0 +1,718 @@
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style-type: none;
+    font-family: "Inter",sans-serif;
+}
+:root{
+    --main_color:#c9f31d;
+    --p_color:#8a8a8a;
+    --bg_color:#1f1f1f;
+    --white_color:#fff;
+    --black_color:#070707;
+    --border_color:rgba(255, 255, 255, 0.1);
+
+}
+/* عشان الخط يكون اوضح وكدا */
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* تنسيقات الخلفيه */
+
+
+
+/* عشان الصوره متتكررش */
+body {
+    background: url("img/bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+    /* Optional: لون أساسي يظهر لو الصورة ماتحملش */
+    background-color: #1e1e1e; 
+    font-family: 'Poppins', sans-serif; /* لو عايزة الخط الجديد */
+
+
+}
+
+/* عملت تظليل علي الصورة */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6); /* الشفافية: 0.5 تعني نصف مظلمة */
+    z-index: -1;
+}
+
+
+
+.container{
+    width: 80%;
+    margin: auto;
+    max-width: 1500px;
+}
+
+section{
+    padding: 80px 0;
+}
+
+
+      /*  صورة في الموقع العرض بتاعها 100%ا */
+img{
+    width: 100%;
+}
+
+  
+
+    /*لما يقابل اي فونت من دول يعمل كدا */
+h1,h2,h3,h4,h5,h6{
+    color: var(--white_color);
+    font-family: "OM sans" ,sans-serif;
+}
+
+
+     /* لما يقابل اي سبان يعمل كدا */
+span{
+    color: var(--main_color);
+}
+
+     /* اي باراجراف في الموقع هيكون لونه بي */
+p{
+    color: var(--p_color);
+}
+
+
+
+/* btns */
+.btns_group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* الزرار الملون */
+.btns_colored{
+    background: #c9f31d; /* لون ثابت */
+    padding: 14px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--black_color); /* لون النص */
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btns_colored:hover {
+    transform: scale(1.1);
+    background: #a3c200; /* لون عند hover */
+}
+
+/* الزرار العادي */
+.btns_no_bg {
+    color: white;
+    text-transform: capitalize;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    padding: 14px 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btns_no_bg:hover {
+    color: #c9f31d;
+}
+
+
+
+
+/* background lines*/
+
+
+
+.bg_lines span{
+    position: fixed;
+    top: 0;
+    z-index: -1;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    width: 1px;
+    animation: left_Right 18s linear infinite;
+}
+
+/* كل خط في مكان مختلف */
+.bg_lines span:nth-child(1){ left: 10%; }
+.bg_lines span:nth-child(2){ left: 20%; }
+.bg_lines span:nth-child(3){ left: 30%; }
+.bg_lines span:nth-child(4){ left: 40%; }
+.bg_lines span:nth-child(5){ left: 50%; }
+.bg_lines span:nth-child(6){left: 60%;}
+.bg_lines span:nth-child(7){ left: 70%; }
+.bg_lines span:nth-child(8){ left: 80%; }
+.bg_lines span:nth-child(9){ left: 90%; }
+.bg_lines span:nth-child(10){ left: 95%; }
+.bg_lines span:nth-child(11){ left: 100%; }
+
+
+@keyframes left_Right{
+    0%{
+        transform: translate(0);
+    }
+    50%{
+        transform: translate(-100px);
+    }
+    100%{
+        transform: translate(0);
+    }
+}
+
+
+
+
+
+       /* start header*/
+
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    transition: 0.3s;
+    z-index: 1000;
+    background: #070707;
+}
+       /* دا الهيدر الي فوق  */
+header.active{
+    background: var(--black_color);
+    border-bottom: 1px solid #56565697;
+}
+header nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+header nav .logo img{
+      width: 50px;      
+    max-width: 100%; /* يمنعها من الخروج من الهيدر على الشاشات الصغيرة */
+    height: auto; /* يحافظ على النسبة */
+}
+
+header nav .logo{
+    display: flex;
+    align-items: center; /* يجعل الصورة والنص في نفس الصف */
+    gap: 10px; /* المسافة بين الصورة والنص */
+}
+
+header nav .logo .logo_text{
+    color: var(--white_color);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+header nav .links{
+    display: flex;
+    gap: 40px;
+}
+header nav .links a{
+    color: var(--white_color);
+    text-transform: capitalize;
+    font-size: 18px;
+    transition: 0.3s;
+
+}
+header nav .links a:hover{
+    color: var(--main_color);
+
+}
+header nav .icons{
+    display: flex;
+    gap: 30px;
+}
+header nav .icons a{
+    color: var(--main_color);
+    font-size: 28px;
+    transition: 0.3s;
+}
+header nav .icons a:hover{
+    scale: 1.4;
+}
+header nav .icons i {
+    color: var(--main_color);
+}
+
+
+
+
+/* علشان المحتوى يبدأ بعد الهيدر */
+body{
+    margin: 0;
+    padding: 0;
+}
+
+main, section, .content, .home{
+    margin-top: 100px; /* نفس ارتفاع الهيدر */
+}
+
+
+
+/* start hero*/
+
+.hero{
+    padding-top: 100px;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero .container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+.hero .div_text{
+    width: 50%;
+}
+.hero .div_text h4{
+    color: var(--p_color);
+    font-size: 35px;
+    margin-bottom: 15px;
+
+}
+
+.hero .div_text h1{
+    font-size: 70px;
+
+}
+.hero .div_text h2{
+    font-size: 70px;
+    font-weight:normal;
+    line-height: 0.9;
+}.hero .div_text p{
+    margin: 30px 0;
+    font-size: 16px;
+    width: 80%;
+    line-height: 1.7;
+
+}
+
+.hero .btns{
+    font-size: 20px;
+    padding: 18px;
+}
+/* تنسيق الصور الي في الموقع*/
+.hero .div_img {
+    width: 40%;
+    position: relative;
+}
+
+.hero .div_img .bg_img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+}
+
+.hero .div_img .person {
+    width: 100%;
+    z-index: 2;
+    position: relative;
+}
+/* تنسيق الصورة الشخصيه  */
+.person {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+
+
+
+
+
+
+
+/* start about */
+
+
+.about .container{
+    background: var(--black_color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 5px;
+    padding: 60px 60px;
+}
+
+.about .div_text{
+    width: 50%;
+}
+
+.about .div_text h5{
+    color: var(--p_color);
+    font-size: 16px;
+    text-transform: capitalize;
+}
+
+.about .div_text h2{
+    font-size: 45px;
+    margin: 25px 0 5px;
+}
+.about .div_text h4{
+    font-size: 30px;
+    margin-bottom: 20px;
+
+}
+.about .div_text p{
+    line-height: 1.8;
+}
+.about .div_text ul{
+    display: flex;
+    color: var(--white_color);
+    margin: 40px 0 30px;
+    flex-wrap: wrap;
+}
+.about .div_text ul li{
+    width: 45%;
+    font-weight: bold;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+.about .div_text ul li i{
+    color: var(--main_color);
+}
+
+
+.about .div_img{
+    width: 35%;
+}
+
+
+
+/* End about section */
+
+
+
+/* start service */
+
+
+
+.service .boxs{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+}
+
+.service .boxs .box{
+    width: 30%;
+    text-align: center;
+    padding: 54px 20px;
+    border: 1px solid var(--border_color);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+.service .boxs .box i{
+    color: var(--main_color);
+    font-size: 70px;
+    margin-bottom: 30px;
+}
+.service .boxs .box h3{
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+.service .boxs .box p{
+    margin-bottom: 40px;
+    font-size: 14px;
+    line-height: 1.7;
+
+}
+.service .boxs .box:hover{
+    border-color: var(--main_color);
+
+}
+.service .boxs .box:hover i{
+    scale: 1.3;
+}
+
+
+
+/* start project*/
+
+
+.projects .project_box{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 50px;
+
+}
+.projects .project_box img{
+    width: 45%;
+}
+
+.projects .project_box .text{
+    margin-left: 100px;
+    width: calc(50% -100px);
+}
+.projects .project_box .text h4{
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+.projects .project_box .text h3{
+    font-size: 40px;
+    color: var(--white_color);
+    transition: 0.5s;
+}
+.projects .project_box .text h3:hover{
+    color: var(--main_color);
+
+}
+.projects .project_box .text p{
+    margin: 30px 0 50px;
+    line-height: 1.8;
+}
+.projects .project_box .text .link{
+    display: block;
+    width: 50px;
+    height: 50px;
+    border: 1px solid var(--border_color);
+    color: var(--black_color);
+    font-size: 20px;
+    background: var(--main_color);
+    text-align: center;
+    line-height: 50px;
+    border-radius: 50%;
+    rotate: 45deg;
+}
+
+
+.projects .project_box .text .link:hover{
+    scale: 1.2;
+
+}
+
+.project .project_box.project_box_2{
+    flex-direction: row-reverse;
+}
+
+/*start contact*/
+
+.contact .container{
+    display: flex;
+    justify-content: space-between;
+}
+/* عشان العنوان يكون في نفس الصفحه */
+.contact .top_section{
+    margin-bottom: 100px;
+    text-align: center;
+}
+
+.contact .top_section h2 {
+    text-align: center;
+    margin-bottom: 50px; /* المسافه بين العنوان والي تحتيه */
+}
+
+.contact .social_contact{
+    width: 30%;
+}
+.contact .social_contact h2{
+    color: var(--white_color);
+    margin-bottom: 40px;
+}
+.contact .social_contact .links{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+
+.contact .social_contact .links {
+    display: flex;
+    flex-direction: column; /* بيخلي كل رابط في سطر منفصل */
+    gap: 20px; /* مسافة بين كل رابط */
+}
+
+.contact .social_contact .links a {
+    display: flex; /* الأيقونة والنص جنب بعض */
+    align-items: center;
+    gap: 15px; /* المسافة بين الأيقونة والنص */
+    position: static; /* إزالة أي left أو relative */
+    text-decoration: none;
+    color: var(--white_color);
+    transition: 0.3s;
+}
+
+.contact .social_contact .links a i {
+    width: 45px;
+    height: 45px;
+    background: var(--main_color);
+    text-align: center;
+    line-height: 45px;
+    border-radius: 5px;
+    color: var(--black_color);
+}
+
+.contact .social_contact .links a:hover {
+    transform: translateX(15px); /* بديل عن left:15px */
+}
+
+.contact form{
+    width: 60%;
+    text-align: center;
+}
+.contact form .inpt_form{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.contact form .inpt_form input,
+.contact form .inpt_form textarea{
+    border-radius: 5px;
+    padding: 20px;
+    outline: none;
+    background-color: var(--bg_color);
+    color: #fff;
+    margin-bottom: 30px;
+    border: 1px solid var(--border_color);
+    transition: 0.3s;
+
+}
+
+.contact form .inpt_form input{
+    width: 48%;
+}
+
+.contact form .inpt_form textarea{
+    width: 100%;
+}
+
+
+/* لما نقف علي الخانه الي هكتب فيها اللون يتغير */
+
+
+.contact form .inpt_form input:focus,
+.contact form .inpt_form textarea:focus{
+    border-color: var(--main_color);
+}
+
+.contact .btns_colored{
+    outline: none;
+    padding: 15px 35px;
+    font-size: 18px;
+    cursor: pointer;
+    transition:0.3s ;
+    color: #070707;
+}
+
+.contact .btns_colored:hover{
+    scale: 1.1;
+}
+
+
+/* start responsive */
+
+
+
+.close_menu{
+    display: none;
+}
+
+header .links .logo{
+    display: none;
+}
+
+.icon_menu{
+    display: none;
+}
+
+
+@media (max-width:1250px) {
+    .container{
+        width: 90%;
+    }
+    
+}
+
+@media (max-width:1000px) {
+    header nav .links{
+        position: fixed;
+        top: 0;
+        flex-direction: column;
+        width: 400px;
+        background: var(--black_color);
+        left: -400px;
+        padding: 50px 0;
+        height: 100%;
+        border-right: 1px solid var(--border_color);
+        text-align: center;
+        transition: 0.3s;
+    }
+
+     header nav .links.active{
+        left: 0;
+     }
+
+
+    .close_menu{
+    display: block;
+    font-size: 28px;
+    position: absolute;
+    top: 30px;
+    right: 30px;
+
+}
+
+header .links .logo{
+    display: block;
+
+    }
+
+    .icon_menu{
+    display: block;
+    font-size: 28px;
+}
+
+
+}
+
+
+@media (max-width:500px) {
+    header nav .links a{
+        font-size: 20px;
+    }
+    header nav .icons{
+        gap: 15px;
+        align-items: center;
+    }
+    header nav .logo img{
+        width: 150px;
+    }
+    header nav .links{
+        width: 100%;
+        left: -100%;
+    }
+    .icon_menu{
+        margin-left: 10px;
+    }
+    
+    
+
+}
